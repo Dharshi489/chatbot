@@ -58,7 +58,7 @@ def get_llama_response(user_input: str) -> str:
         for attempt in range(3):
             try:
                 response = client.chat.completions.create(
-                    model="llama-3.1-8b-instant",
+                    model="openai/gpt-oss-20b",
                     messages=messages,
                     temperature=0.7,
                     max_tokens=1024,
@@ -103,7 +103,7 @@ st.title(" 🤖 Nexoria AI")
 # Sidebar
 with st.sidebar:
     st.header("⚙ Settings")
-    st.markdown("**Model:** llama-3.1-8b-instant (Groq)")
+    st.markdown("**Model:** openai/gpt-oss-20b (Groq)")
     
     if st.button("🗑 Clear Chat"):
         st.session_state.messages = []
